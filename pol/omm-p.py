@@ -90,17 +90,17 @@ for prop in platform.getPropertyNames():
     print('#  ', prop, platform.getPropertyValue(sim.context, prop))
 
 state = sim.context.getState(energy=True)
-print('# PotentielEnergy', state.getPotentialEnergy())
+print('# potential energy', state.getPotentialEnergy())
 
 for i, f in enumerate(system.getForces()):
     state = sim.context.getState(energy=True, groups={i})
     print('#  ', f.getName(), state.getPotentialEnergy())
 
 ## minimize only when starting from fresh conf, not after equilibration
-print('# Minimizing.energy...')
+print('# minimizing.energy...')
 sim.minimizeEnergy(maxIterations=500)
 state = sim.context.getState(energy=True)
-print('# PotentielEnergy', state.getPotentialEnergy())
+print('# potential energy', state.getPotentialEnergy())
 
 for i, f in enumerate(system.getForces()):
     state = sim.context.getState(energy=True, groups={i})
@@ -120,7 +120,6 @@ for i in range(200):
     # comment this out if using the DrudeTReporter
     print('#  Tdrude ',  integrator.computeDrudeTemperature())
 
-print("# Force groups")
 for i, f in enumerate(system.getForces()):
     state = sim.context.getState(energy=True, groups={i})
     print('#  ', f.getName(), state.getPotentialEnergy())

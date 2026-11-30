@@ -74,16 +74,16 @@ for prop in platform.getPropertyNames():
     print('#  ', prop, platform.getPropertyValue(sim.context, prop))
 
 state = sim.context.getState(energy=True)
-print('# PotentielEnergy', state.getPotentialEnergy())
+print('# potential energy', state.getPotentialEnergy())
 
 for i, f in enumerate(system.getForces()):
     state = sim.context.getState(energy=True, groups={i})
     print('#  ', f.getName(), state.getPotentialEnergy())
 
-print("# Minimizing energy...")
+print("# minimizing energy...")
 sim.minimizeEnergy()
 state = sim.context.getState(energy=True)
-print('# PotentielEnergy', state.getPotentialEnergy())
+print('# potential energy', state.getPotentialEnergy())
 
 for i, f in enumerate(system.getForces()):
     state = sim.context.getState(energy=True, groups={i})
@@ -98,6 +98,7 @@ sim.reporters.append(app.DCDReporter('equil.dcd', 5000, enforcePeriodicBox=False
 
 sim.step(1000000)
 
+print("# force groups")
 for i, f in enumerate(system.getForces()):
     state = sim.context.getState(energy=True, groups={i})
     print('#  ', f.getName(), state.getPotentialEnergy())
